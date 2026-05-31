@@ -1,14 +1,20 @@
 {
   "name": "test-deploy",
-  "status": "draft",
-  "export_version": 1,
+  "status": "export",
+  "export_version": 2,
   "created": "2026-05-31",
   "last_modified": "2026-05-31",
-  "prefix_text": "",
-  "suffix_text": "",
+  "prefix_text": "generalprefix",
+  "suffix_text": "generalsuffix",
   "version_history": [
     {
       "export_version": 1,
+      "date": "2026-05-31",
+      "author": "Lemke, Fabian",
+      "notes": ""
+    },
+    {
+      "export_version": 2,
       "date": "2026-05-31",
       "author": "Lemke, Fabian",
       "notes": ""
@@ -21,8 +27,8 @@
       "source_product": "acme-crm",
       "source_size": "large",
       "source_flavour": "dbserver",
-      "prefix_text": "",
-      "suffix_text": "",
+      "prefix_text": "prefix1",
+      "suffix_text": "suffix1",
       "system": "Primary Database",
       "count": 1,
       "cpu": {
@@ -80,8 +86,8 @@
       "source_product": "acme-crm",
       "source_size": "large",
       "source_flavour": "dbserver",
-      "prefix_text": "",
-      "suffix_text": "",
+      "prefix_text": "prefix2",
+      "suffix_text": "suffix2",
       "system": "Replica Database",
       "count": 3,
       "cpu": {
