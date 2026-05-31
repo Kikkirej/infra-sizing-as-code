@@ -2,12 +2,14 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 
 const api = axios.create({ baseURL: '/composer/api' })
+const editorApi = axios.create({ baseURL: '/editor/api' })
 
 export const useDeploymentStore = defineStore('deployment', {
   state: () => ({
     deployments: [],
     current: null,
     catalogue: [],
+    units: [],
   }),
 
   getters: {
@@ -79,6 +81,39 @@ export const useDeploymentStore = defineStore('deployment', {
       const { data } = await api.get('/catalogue')
       this.catalogue = data
       return data
+    },
+
+    async fetchUnits() {
+      try {
+        const { data } = await editorApi.get('/units')
+        this.units = data.units ?? []
+      } catch {
+        this.units = ['vCPU', 'GB', 'GiB', 'TB', 'TiB', 'GHz', 'MHz']
+      }
+    },
+
+    addManualComponent() {
+      if (!this.current) return
+      const maxPos = this.current.components.reduce((m, c) => Math.max(m, c.position), 0)
+      this.current.components.push({
+        position: maxPos + 1,
+        label: 'New Server',
+        source_product: 'manual',
+        source_size: 'manual',
+        source_flavour: 'manual',
+        prefix_text: '',
+        suffix_text: '',
+        system: 'Server',
+        count: 1,
+        cpu: { type: 'static', value: 4, unit: this.units[0] ?? 'vCPU' },
+        cpu_clocking: '',
+        memory: { type: 'static', value: 16, unit: 'GB' },
+        disk: [],
+        network: [],
+        software: [],
+        comment: '',
+        formula_variables: {},
+      })
     },
 
     async importFlavour(product, size, flavour) {

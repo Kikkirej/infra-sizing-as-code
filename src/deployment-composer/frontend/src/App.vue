@@ -13,6 +13,11 @@
         <router-link :to="`/${store.current.name}/finetune`" class="step">2. Fine-tune</router-link>
         <router-link :to="`/${store.current.name}/export`" class="step">3. Export</router-link>
       </nav>
+      <div class="header-meta" v-if="store.units.length">
+        <span class="units-chip" :title="store.units.join(', ')">
+          {{ store.units.length }} units
+        </span>
+      </div>
     </header>
     <main>
       <RouterView />
@@ -21,8 +26,10 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import { useDeploymentStore } from './stores/deployment.js'
 const store = useDeploymentStore()
+onMounted(() => store.fetchUnits())
 </script>
 
 <style>
@@ -47,6 +54,13 @@ a { color: inherit; text-decoration: none; }
 .breadcrumb a:hover { color: #f1f5f9; }
 .sep { color: #475569; }
 .current-name { color: #f1f5f9; }
+
+.header-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.units-chip {
+  font-size: 11px; font-weight: 500; color: #94a3b8;
+  border: 1px solid #334155; border-radius: 9999px; padding: 2px 9px;
+  cursor: default;
+}
 
 /* ── Step nav ─────────────────────────────────────────────── */
 .step-nav { display: flex; align-items: center; gap: 4px; }
@@ -134,6 +148,9 @@ select {
 }
 input:focus, textarea:focus, select:focus {
   border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+input:disabled, textarea:disabled, select:disabled {
+  background: #f1f5f9; color: #94a3b8; cursor: not-allowed; border-color: #e2e8f0;
 }
 textarea { resize: vertical; }
 
