@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -90,10 +91,18 @@ def _build_minimal_infra(tmp_path: Path) -> None:
     (dbserver_dir / "meta.json").write_text("{}")
 
 
+def _init_git_repo(path: Path) -> None:
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "HOME": str(path)}
+    subprocess.run(["git", "init", str(path)], check=True, capture_output=True, env=env)
+    subprocess.run(["git", "-C", str(path), "config", "user.email", "test@test.com"], check=True, capture_output=True, env=env)
+    subprocess.run(["git", "-C", str(path), "config", "user.name", "Test Runner"], check=True, capture_output=True, env=env)
+
+
 @pytest.fixture
 def repo_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     _build_minimal_infra(tmp_path)
     (tmp_path / "deployments").mkdir()
+    _init_git_repo(tmp_path)
 
     monkeypatch.setenv("REPO_ROOT", str(tmp_path))
     import services.deployment_store as ds

@@ -41,6 +41,8 @@ web-editor-frontend:
 deployment-composer-backend:
   stage: deployment-composer
   image: python:3.11-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git
   script:
     - pip install -r src/deployment-composer/backend/requirements.txt
     - pytest src/deployment-composer/backend/
