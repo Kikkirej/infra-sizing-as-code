@@ -1,0 +1,137 @@
+{
+  "name": "test-deploy",
+  "status": "export",
+  "export_version": 1,
+  "created": "2026-05-31",
+  "last_modified": "2026-05-31",
+  "prefix_text": "",
+  "suffix_text": "",
+  "version_history": [
+    {
+      "export_version": 1,
+      "date": "2026-05-31",
+      "author": "Lemke, Fabian",
+      "notes": ""
+    }
+  ],
+  "components": [
+    {
+      "position": 1,
+      "label": "Database Servers",
+      "source_product": "acme-crm",
+      "source_size": "large",
+      "source_flavour": "dbserver",
+      "prefix_text": "",
+      "suffix_text": "",
+      "system": "Primary Database",
+      "count": 1,
+      "cpu": {
+        "type": "static",
+        "unit": "vCPU",
+        "value": 64.0
+      },
+      "cpu_clocking": "3.8 GHz",
+      "memory": {
+        "type": "static",
+        "unit": "GB",
+        "value": 512.0
+      },
+      "disk": [
+        {
+          "size": {
+            "type": "static",
+            "unit": "GB",
+            "value": 100.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "OS"
+        },
+        {
+          "size": {
+            "type": "static",
+            "unit": "TB",
+            "value": 20.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "Data"
+        },
+        {
+          "size": {
+            "type": "static",
+            "unit": "TB",
+            "value": 4.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "Logs"
+        }
+      ],
+      "network": [
+        "4× 25GbE"
+      ],
+      "software": [
+        "PostgreSQL 16"
+      ],
+      "comment": "",
+      "formula_variables": {}
+    },
+    {
+      "position": 2,
+      "label": "Database Servers",
+      "source_product": "acme-crm",
+      "source_size": "large",
+      "source_flavour": "dbserver",
+      "prefix_text": "",
+      "suffix_text": "",
+      "system": "Replica Database",
+      "count": 3,
+      "cpu": {
+        "type": "static",
+        "unit": "vCPU",
+        "value": 64.0
+      },
+      "cpu_clocking": "3.8 GHz",
+      "memory": {
+        "type": "static",
+        "unit": "GB",
+        "value": 512.0
+      },
+      "disk": [
+        {
+          "size": {
+            "type": "static",
+            "unit": "GB",
+            "value": 100.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "OS"
+        },
+        {
+          "size": {
+            "type": "static",
+            "unit": "TB",
+            "value": 20.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "Data"
+        },
+        {
+          "size": {
+            "type": "static",
+            "unit": "TB",
+            "value": 4.0
+          },
+          "performance": "NVMe SSD",
+          "comment": "Logs"
+        }
+      ],
+      "network": [
+        "4× 25GbE"
+      ],
+      "software": [
+        "PostgreSQL 16"
+      ],
+      "comment": "Hot standby",
+      "formula_variables": {}
+    }
+  ]
+}
