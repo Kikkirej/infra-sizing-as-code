@@ -1,6 +1,6 @@
 <template>
   <div class="formula-field">
-    <template v-if="modelValue.type === 'static'">
+    <div v-if="modelValue.type === 'static'" class="static-field">
       <input
         type="number"
         :value="modelValue.value"
@@ -8,7 +8,7 @@
         step="any"
       />
       <span class="unit">{{ modelValue.unit }}</span>
-    </template>
+    </div>
 
     <template v-else>
       <div class="formula-expr">{{ modelValue.formula }} {{ modelValue.unit }}</div>
@@ -93,3 +93,34 @@ function updateVar(variable, raw) {
   emit('update:formulaVariables', { ...localVars.value })
 }
 </script>
+
+<style scoped>
+.formula-field { display: flex; flex-direction: column; gap: 6px; }
+
+/* ── Static (number + unit inline) ─────────────────────── */
+.static-field { display: flex; align-items: center; gap: 8px; }
+.static-field input { max-width: 120px; }
+.unit { font-size: 12px; color: #64748b; font-weight: 500; white-space: nowrap; }
+
+/* ── Dynamic (formula expression) ──────────────────────── */
+.formula-expr {
+  font-family: 'Courier New', monospace; font-size: 12px;
+  color: #4338ca; background: #eef2ff;
+  padding: 4px 8px; border-radius: 4px; border: 1px solid #c7d2fe;
+}
+
+.var-input {
+  display: flex; align-items: center; gap: 8px;
+}
+.var-input label { font-size: 12px; color: #64748b; white-space: nowrap; min-width: 80px; }
+.var-input input { max-width: 120px; }
+
+.resolved {
+  font-size: 12px; color: #059669; font-weight: 500;
+  background: #f0fdf4; padding: 4px 8px; border-radius: 4px; border: 1px solid #bbf7d0;
+}
+.resolved.error {
+  color: #dc2626; background: #fef2f2; border-color: #fca5a5;
+}
+.err-msg { font-size: 12px; }
+</style>

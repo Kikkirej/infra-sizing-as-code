@@ -71,7 +71,6 @@ services:
       - "traefik.http.routers.frontend.rule=PathPrefix(`/editor`)"
       - "traefik.http.routers.frontend.entrypoints=web"
       - "traefik.http.routers.frontend.priority=10"
-      - "traefik.http.routers.frontend.middlewares=strip-editor"
       - "traefik.http.services.frontend.loadbalancer.server.port=5173"
     restart: unless-stopped
 
@@ -118,6 +117,5 @@ services:
       - "traefik.http.routers.composer-frontend.rule=PathPrefix(`/composer`)"
       - "traefik.http.routers.composer-frontend.entrypoints=web"
       - "traefik.http.routers.composer-frontend.priority=10"
-      - "traefik.http.routers.composer-frontend.middlewares=strip-composer"
       - "traefik.http.services.composer-frontend.loadbalancer.server.port=5174"
     restart: unless-stopped

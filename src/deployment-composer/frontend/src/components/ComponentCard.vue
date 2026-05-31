@@ -67,3 +67,34 @@ function emit() {
   emits('update:component', { ...local })
 }
 </script>
+
+<style scoped>
+.component-card {
+  flex: 1; min-width: 0;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* ── Card header ────────────────────────────────────────── */
+.card-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
+}
+.label-input {
+  flex: 1; font-size: 14px; font-weight: 600; color: #1e293b;
+  border: 1px solid transparent; border-radius: 4px; padding: 3px 6px;
+  background: transparent;
+}
+.label-input:hover { border-color: #e2e8f0; }
+.label-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.12); background: #fff; }
+
+.system-tag {
+  flex-shrink: 0; font-size: 11px; font-weight: 500; color: #6366f1;
+  background: #eef2ff; padding: 2px 8px; border-radius: 9999px;
+}
+
+/* ── Field rows ─────────────────────────────────────────── */
+/* (global .field-row styles apply; this just limits width for number inputs) */
+.field-row input[type="number"] { max-width: 120px; }
+</style>

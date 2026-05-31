@@ -8,9 +8,10 @@ export default defineConfig({
     host: true,
     port: 5174,
     proxy: {
-      '/api': {
-        target: 'http://localhost:8001',
+      '/composer/api': {
+        target: 'http://composer-backend:8001',
         changeOrigin: true,
+        rewrite: path => path.replace(/^\/composer/, ''),
       },
     },
   },

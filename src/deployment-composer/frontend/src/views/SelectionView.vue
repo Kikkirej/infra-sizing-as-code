@@ -65,3 +65,37 @@ function continueToFinetune() {
   }
 }
 </script>
+
+<style scoped>
+/* ── Component count chip ─────────────────────────────────── */
+.component-count {
+  font-size: 12px; color: #64748b; background: #f1f5f9;
+  padding: 3px 10px; border-radius: 9999px; border: 1px solid #e2e8f0;
+}
+
+/* ── Catalogue ────────────────────────────────────────────── */
+.product-section {
+  margin-bottom: 24px; padding: 16px 20px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+}
+.product-section > h3 {
+  font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 12px;
+}
+
+.size-section { margin-bottom: 12px; }
+.size-section:last-child { margin-bottom: 0; }
+.size-section > h4 {
+  font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase;
+  letter-spacing: 0.05em; margin-bottom: 8px; padding-bottom: 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.flavour-list { display: flex; flex-direction: column; gap: 4px; }
+.flavour-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px; border-radius: 6px; background: #f8fafc;
+  border: 1px solid #f1f5f9; transition: border-color 0.15s;
+}
+.flavour-row:hover { border-color: #e2e8f0; background: #f1f5f9; }
+.flavour-name { font-size: 13px; color: #374151; font-weight: 500; }
+</style>

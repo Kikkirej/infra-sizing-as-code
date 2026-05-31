@@ -105,3 +105,42 @@ async function create() {
   }
 }
 </script>
+
+<style scoped>
+/* ── Component count chip ─────────────────────────────────── */
+.component-count {
+  font-size: 12px; color: #64748b; background: #f1f5f9;
+  padding: 3px 10px; border-radius: 9999px; border: 1px solid #e2e8f0;
+}
+
+/* ── Deployments table ────────────────────────────────────── */
+.deployment-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.deployment-table th {
+  text-align: left; padding: 8px 12px;
+  background: #f8fafc; font-weight: 600; color: #475569; font-size: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.deployment-table td {
+  padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #374151; vertical-align: middle;
+}
+.deployment-table tbody tr:hover { background: #f8fafc; }
+
+/* ── Modal ────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal {
+  background: #fff; border-radius: 10px; padding: 24px;
+  width: 440px; box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+.modal h3 { font-size: 16px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+.modal label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #374151; }
+.modal input { margin-top: 2px; }
+.modal-actions {
+  display: flex; justify-content: flex-end; gap: 8px;
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+}
+</style>

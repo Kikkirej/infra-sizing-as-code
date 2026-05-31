@@ -125,3 +125,38 @@ function goExport() {
   }
 }
 </script>
+
+<style scoped>
+/* ── Gate indicator (view-level, overrides global to add margin) */
+.gate-indicator { margin-bottom: 20px; }
+
+/* ── Prefix / suffix text areas ──────────────────────────── */
+.deployment-prefix,
+.deployment-suffix {
+  margin-bottom: 16px;
+}
+.deployment-prefix label,
+.deployment-suffix label {
+  display: block; font-size: 12px; font-weight: 500; color: #374151; margin-bottom: 4px;
+}
+
+/* ── Component list ───────────────────────────────────────── */
+.components { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.component-row {
+  display: flex; align-items: flex-start; gap: 10px;
+}
+
+/* ── Reorder buttons ─────────────────────────────────────── */
+.reorder-buttons {
+  display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; padding-top: 10px;
+}
+.reorder-buttons button {
+  width: 28px; height: 28px; border-radius: 5px; border: 1px solid #e2e8f0;
+  background: #fff; cursor: pointer; font-size: 11px; color: #64748b;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.reorder-buttons button:hover:not(:disabled) { background: #f1f5f9; color: #1e293b; }
+.reorder-buttons button:disabled { opacity: 0.35; cursor: not-allowed; }
+</style>

@@ -120,3 +120,26 @@ async function doRevert() {
   }
 }
 </script>
+
+<style scoped>
+/* ── Gate status ─────────────────────────────────────────── */
+.gate-status { margin-bottom: 20px; }
+
+/* ── Export form card ────────────────────────────────────── */
+.export-form {
+  padding: 20px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 8px; margin-bottom: 20px;
+}
+.export-form h3 { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+
+/* ── Revert section ──────────────────────────────────────── */
+.revert-section {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 8px; margin-bottom: 20px;
+}
+.export-badge {
+  font-size: 13px; font-weight: 600; color: #15803d;
+  background: #dcfce7; padding: 4px 12px; border-radius: 9999px;
+}
+</style>
