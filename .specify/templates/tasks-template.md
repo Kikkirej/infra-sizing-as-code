@@ -27,6 +27,13 @@ description: "Task list template for feature implementation"
 - **CI/CD**: `.gitlab-ci.yml` (GitLab) and `.github/workflows/` (GitHub Actions) — both REQUIRED
 - Paths shown below assume the canonical layout — adjust based on plan.md structure
 
+## Schema Compatibility (Principle VI)
+
+When a task adds or changes fields in any `infra/` JSON schema:
+- New fields MUST be optional with a defined default
+- Reader code MUST use `.get(field, default)` — never bare `dict[key]` for optional fields
+- All existing example files MUST be updated to include the new field at its default value
+
 <!--
   ============================================================================
   IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.

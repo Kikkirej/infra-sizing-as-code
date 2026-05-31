@@ -140,7 +140,7 @@ def load_flavour_registry(size_dir: Path) -> list[dict]:
 def load_product_meta(product_dir: Path) -> dict:
     meta = json.loads((product_dir / "meta.json").read_text())
     for field_name in ("prefix", "suffix"):
-        path = product_dir / meta[field_name]
+        path = product_dir / meta.get(field_name, f"{field_name}.adoc")
         if not path.exists():
             raise FileNotFoundError(f"{field_name} file not found: {path}")
     return meta
@@ -194,7 +194,7 @@ def load_servers(flavour_dir: Path) -> list[Server]:
         servers.append(Server(
             system=system,
             cpu=cpu_tv,
-            cpu_clocking=entry["cpu_clocking"],
+            cpu_clocking=entry.get("cpu_clocking", ""),
             memory=memory_tv,
             disk=partitions,
             count=entry.get("count", 1),
@@ -217,8 +217,8 @@ def load_product(repo_root: Path, shortname: str, display_name: str) -> Product 
 
     try:
         meta = load_product_meta(product_dir)
-        prefix_path = f"infra/{shortname}/{meta['prefix']}"
-        suffix_path = f"infra/{shortname}/{meta['suffix']}"
+        prefix_path = f"infra/{shortname}/{meta.get('prefix', 'prefix.adoc')}"
+        suffix_path = f"infra/{shortname}/{meta.get('suffix', 'suffix.adoc')}"
     except Exception as e:
         print(f"ERROR [{shortname}]: {e}", file=sys.stderr)
         return None

@@ -40,7 +40,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Principle | Status | Notes |
+|-----------|--------|-------|
+| I. Git as Single Source of Truth | [ ] | |
+| II. File-First Architecture | [ ] | |
+| III. Infrastructure as Code | [ ] | |
+| IV. CI/CD Portability | [ ] | |
+| V. Documentation-Driven Development | [ ] | |
+| VI. JSON Schema Backward Compatibility | [ ] | New optional fields use `.get(field, default)`; existing `infra/` files updated |
 
 ## Project Structure
 

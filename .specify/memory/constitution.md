@@ -1,30 +1,30 @@
 <!--
   Sync Impact Report
   ==================
-  Version change: unversioned (template) → 1.0.0
+  Version change: 1.0.0 → 1.1.0
 
   Added Sections:
-  - Core Principles I–V: Git as Truth, File-First Architecture,
-    Infrastructure as Code, CI/CD Portability, Documentation-Driven
-  - Project Structure: canonical directory layout (src/, infra/, docs/)
-  - Build Requirements: GitLab CI + GitHub Actions dual-platform mandate
-  - Governance: amendment procedure, versioning policy, compliance gate
+  - Principle VI: JSON Schema Backward Compatibility (new principle)
 
-  Modified Principles: N/A — initial constitution fill
-  Removed Sections: N/A — initial constitution fill
+  Modified Principles: None
 
-  Templates reviewed:
-  - .specify/templates/plan-template.md     ✅ updated (structure options aligned
-    to src/ / infra/ / docs/ layout)
+  Removed Sections: None
+
+  Templates reviewed / updated:
+  - .specify/templates/plan-template.md     ✅ updated — Constitution Check table now
+    includes Principle VI row
+  - .specify/templates/tasks-template.md    ✅ updated — "Schema Compatibility (Principle VI)"
+    section added to Path Conventions
   - .specify/templates/spec-template.md     ✅ reviewed — no changes required
-  - .specify/templates/tasks-template.md    ✅ updated (path conventions extended
-    with infra/ and docs/)
   - .specify/templates/constitution-template.md  ✅ reviewed — source template;
     no update needed
 
-  Deferred TODOs:
-  - None. RATIFICATION_DATE set to 2026-05-24 (initial ratification, no prior
-    record found).
+  Source code updated:
+  - src/loader.py                           ✅ updated — load_product_meta() and
+    load_product() use .get() with defaults for prefix/suffix; load_servers() uses
+    .get("cpu_clocking", "") instead of direct key access
+
+  Deferred TODOs: None
 -->
 
 # Infra Sizing as Code Constitution
@@ -73,6 +73,22 @@ considered complete. Documentation MUST describe the feature's purpose, the
 file structures it introduces or modifies, and any operational runbook steps.
 Undocumented features MUST NOT be merged to main.
 
+### VI. JSON Schema Backward Compatibility
+
+All JSON schemas under `infra/` MUST evolve in a backward-compatible manner:
+
+- New fields MUST be optional and carry a defined default value. They MUST NOT
+  be required in existing files.
+- Reader code (loaders in `src/`) MUST use `.get(field, default)` for every
+  optional field. Bare `dict["key"]` access MUST only be used for fields that
+  are structurally required and validated at load time (e.g., `type`, `unit`
+  on a `TypedValue` object).
+- When a new optional field is introduced, all existing example `infra/` files
+  MUST be updated to include the field with its default value. This serves as
+  living documentation of the current schema.
+- Removing or renaming a field that existing files depend on is a breaking
+  change and requires a constitution MAJOR version bump and a migration plan.
+
 ## Project Structure
 
 The canonical directory layout for this repository:
@@ -106,13 +122,15 @@ Amendments MUST be proposed via pull/merge request, include a rationale, and
 update this document's version and `Last Amended` date before merging.
 
 **Versioning policy**:
-- MAJOR: removal or incompatible redefinition of an existing principle
-- MINOR: new principle or section added, or materially expanded guidance
+- MAJOR: removal or incompatible redefinition of an existing principle, or
+  removal/rename of a required JSON schema field
+- MINOR: new principle or section added, new optional JSON schema field added,
+  or materially expanded guidance
 - PATCH: clarifications, wording fixes, non-semantic refinements
 
 All pull/merge requests MUST include a Constitution Check: reviewers MUST
-verify that proposed changes comply with all five core principles before
+verify that proposed changes comply with all six core principles before
 approving. Complexity deviations MUST be justified in the plan's Complexity
 Tracking table.
 
-**Version**: 1.0.0 | **Ratified**: 2026-05-24 | **Last Amended**: 2026-05-24
+**Version**: 1.1.0 | **Ratified**: 2026-05-24 | **Last Amended**: 2026-05-31
