@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const client = axios.create({
-  baseURL: '/api',
+  baseURL: '/editor/api',
   headers: { 'Content-Type': 'application/json' },
 })
 

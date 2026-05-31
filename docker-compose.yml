@@ -1,14 +1,44 @@
 services:
+  traefik:
+    image: traefik:v3
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--api.insecure=true"
+    ports:
+      - "8090:80"
+      - "8091:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+
+  heimdall:
+    image: lscr.io/linuxserver/heimdall
+    volumes:
+      - ./infra/heimdall/config:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.heimdall.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.heimdall.entrypoints=web"
+      - "traefik.http.routers.heimdall.priority=1"
+      - "traefik.http.services.heimdall.loadbalancer.server.port=80"
+    depends_on:
+      - traefik
+    restart: unless-stopped
+
   backend:
     build:
       context: ./src/web-editor/backend
-    ports:
-      - "8000:8000"
     volumes:
       - ./infra:/repo/infra
       - ./theme.yml:/repo/theme.yml
       - ./.git:/repo/.git
-      - ${SSH_AUTH_SOCK}:/ssh-agent
+      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
       - ./src/web-editor/backend:/app
     environment:
       - SSH_AUTH_SOCK=/ssh-agent
@@ -16,16 +46,78 @@ services:
       - GIT_CONFIG_COUNT=1
       - GIT_CONFIG_KEY_0=safe.directory
       - GIT_CONFIG_VALUE_0=/repo
+    labels:
+      - "traefik.enable=true"
+      # Strip /editor only; backend receives /api/...
+      - "traefik.http.routers.backend.rule=PathPrefix(`/editor/api`)"
+      - "traefik.http.routers.backend.entrypoints=web"
+      - "traefik.http.routers.backend.priority=20"
+      - "traefik.http.middlewares.strip-editor.stripprefix.prefixes=/editor"
+      - "traefik.http.routers.backend.middlewares=strip-editor"
+      - "traefik.http.services.backend.loadbalancer.server.port=8000"
     restart: unless-stopped
 
   frontend:
     build:
       context: ./src/web-editor/frontend
-    ports:
-      - "5173:5173"
     volumes:
       - ./src/web-editor/frontend/src:/app/src
       - ./src/web-editor/frontend/index.html:/app/index.html
     depends_on:
       - backend
+    labels:
+      - "traefik.enable=true"
+      # Strip /editor only; Vite serves from /
+      - "traefik.http.routers.frontend.rule=PathPrefix(`/editor`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.routers.frontend.priority=10"
+      - "traefik.http.routers.frontend.middlewares=strip-editor"
+      - "traefik.http.services.frontend.loadbalancer.server.port=5173"
+    restart: unless-stopped
+
+  composer-backend:
+    build:
+      context: ./src/deployment-composer/backend
+    volumes:
+      - ./deployments:/repo/deployments
+      - ./infra:/repo/infra
+      - ./src:/repo/src
+      - ./theme.yml:/repo/theme.yml
+      - ./.git:/repo/.git
+      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
+    environment:
+      - SSH_AUTH_SOCK=/ssh-agent
+      - REPO_ROOT=/repo
+      - PYTHONPATH=/repo
+      - GATEWAY_PORT=8090
+      - GIT_CONFIG_COUNT=1
+      - GIT_CONFIG_KEY_0=safe.directory
+      - GIT_CONFIG_VALUE_0=/repo
+    labels:
+      - "traefik.enable=true"
+      # Strip /composer only; backend receives /api/...
+      - "traefik.http.routers.composer-backend.rule=PathPrefix(`/composer/api`)"
+      - "traefik.http.routers.composer-backend.entrypoints=web"
+      - "traefik.http.routers.composer-backend.priority=20"
+      - "traefik.http.middlewares.strip-composer.stripprefix.prefixes=/composer"
+      - "traefik.http.routers.composer-backend.middlewares=strip-composer"
+      - "traefik.http.services.composer-backend.loadbalancer.server.port=8001"
+    restart: unless-stopped
+
+  composer-frontend:
+    build:
+      context: ./src/deployment-composer/frontend
+    volumes:
+      - ./src/deployment-composer/frontend/src:/app/src
+      - ./src/deployment-composer/frontend/index.html:/app/index.html
+    depends_on:
+      - composer-backend
+    labels:
+      - "traefik.enable=true"
+      # Strip /composer only; Vite serves from /
+      - "traefik.http.routers.composer-frontend.rule=PathPrefix(`/composer`)"
+      - "traefik.http.routers.composer-frontend.entrypoints=web"
+      - "traefik.http.routers.composer-frontend.priority=10"
+      - "traefik.http.routers.composer-frontend.middlewares=strip-composer"
+      - "traefik.http.services.composer-frontend.loadbalancer.server.port=5174"
     restart: unless-stopped

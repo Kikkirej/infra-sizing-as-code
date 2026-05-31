@@ -1,6 +1,7 @@
 stages:
   - build
   - web-editor
+  - deployment-composer
 
 build-docs:
   image: infra-sizing-builder
@@ -10,6 +11,16 @@ build-docs:
     paths:
       - output/*.pdf
       - output/documents.zip
+    when: always
+
+deployment-pdf:
+  stage: build
+  image: infra-sizing-builder
+  script:
+    - bash scripts/build-deployment-pdfs.sh
+  artifacts:
+    paths:
+      - output/*.pdf
     when: always
 
 web-editor-backend:
@@ -24,5 +35,20 @@ web-editor-frontend:
   image: node:24-alpine
   script:
     - cd src/web-editor/frontend
+    - npm ci
+    - npm run test:unit
+
+deployment-composer-backend:
+  stage: deployment-composer
+  image: python:3.11-slim
+  script:
+    - pip install -r src/deployment-composer/backend/requirements.txt
+    - pytest src/deployment-composer/backend/
+
+deployment-composer-frontend:
+  stage: deployment-composer
+  image: node:24-alpine
+  script:
+    - cd src/deployment-composer/frontend
     - npm ci
     - npm run test:unit

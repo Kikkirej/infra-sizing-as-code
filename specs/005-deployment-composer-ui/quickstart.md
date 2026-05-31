@@ -110,5 +110,5 @@ The `export_version` is preserved; the next export will increment it to `2`.
 | Deployment AsciiDoc renderer | `src/deployment_renderer.py` |
 | Deployment build script | `build_deployment.py` |
 | CI script (shared) | `scripts/build-deployment-pdfs.sh` |
-| Heimdall config volume | Docker named volume `heimdall-config` |
+| Heimdall config volume | `infra/heimdall/config/` (bind-mounted; see runbook for bootstrap) |
 | Generated PDFs (CI artifacts) | `output/<name>-v<version>.pdf` |
