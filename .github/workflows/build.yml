@@ -30,6 +30,29 @@ jobs:
             output/*.pdf
             output/documents.zip
 
+  deployment-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t infra-sizing-builder .
+
+      - name: Build deployment PDFs
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo" \
+            -w /repo \
+            infra-sizing-builder \
+            bash scripts/build-deployment-pdfs.sh
+
+      - name: Upload deployment PDFs
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: deployment-documents
+          path: output/*.pdf
+
   web-editor-backend:
     runs-on: ubuntu-latest
     steps:
@@ -61,3 +84,35 @@ jobs:
 
       - name: Run frontend tests
         run: cd src/web-editor/frontend && npm run test:unit
+
+  deployment-composer-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r src/deployment-composer/backend/requirements.txt
+
+      - name: Run backend tests
+        run: pytest src/deployment-composer/backend/
+
+  deployment-composer-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: cd src/deployment-composer/frontend && npm ci
+
+      - name: Run frontend tests
+        run: cd src/deployment-composer/frontend && npm run test:unit

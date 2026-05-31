@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+  base: '/editor/',
   plugins: [vue()],
   optimizeDeps: {
     include: ['asciidoctor'],
@@ -10,9 +11,10 @@ export default defineConfig({
     host: true,
     port: 5173,
     proxy: {
-      '/api': {
+      '/editor/api': {
         target: 'http://backend:8000',
         changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/editor\/api/, '/api'),
       },
     },
   },

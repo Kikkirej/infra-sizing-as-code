@@ -27,7 +27,7 @@ app = FastAPI(title="Infra Sizing Web Editor", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "http://localhost:8090"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
